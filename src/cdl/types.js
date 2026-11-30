@@ -22,15 +22,31 @@ export const DataQualitySourceType = {
 };
 
 export const PathwayCategory = {
+  // Generic Legacy Categories (Backward Compatibility)
   MATERIAL_BIOLOGICAL: 'MATERIAL_BIOLOGICAL', // VF = 1.00
   ENERGY_RECOVERY: 'ENERGY_RECOVERY',         // VF = 0.50
-  DISPOSAL_OR_UNUSED: 'DISPOSAL_OR_UNUSED'    // VF = 0.00
+  DISPOSAL_OR_UNUSED: 'DISPOSAL_OR_UNUSED',    // VF = 0.00
+
+  // 5-Tier Biorefinery Hierarchy from Nazir et al. (2025/2026 LCA Research)
+  CASCADING_BIOREFINERY_NADES: 'CASCADING_BIOREFINERY_NADES', // VF = 1.00 (Tier 1: S5)
+  ORGANIC_SOIL_AMENDMENT: 'ORGANIC_SOIL_AMENDMENT',           // VF = 0.85 (Tier 2: S1, S3)
+  FOOD_GRADE_UPCYCLING: 'FOOD_GRADE_UPCYCLING',               // VF = 0.75 (Tier 3: S4)
+  THERMAL_ENERGY_RECOVERY: 'THERMAL_ENERGY_RECOVERY',         // VF = 0.50 (Tier 4: S2, S3)
+  UNMANAGED_DISPOSAL: 'UNMANAGED_DISPOSAL'                    // VF = 0.00 (Tier 5: S0)
 };
 
 export const ValorizationFactors = {
+  // Legacy
   [PathwayCategory.MATERIAL_BIOLOGICAL]: 1.00,
   [PathwayCategory.ENERGY_RECOVERY]: 0.50,
-  [PathwayCategory.DISPOSAL_OR_UNUSED]: 0.00
+  [PathwayCategory.DISPOSAL_OR_UNUSED]: 0.00,
+
+  // 5-Tier Biorefinery Hierarchy (Nazir et al., 2026)
+  [PathwayCategory.CASCADING_BIOREFINERY_NADES]: 1.00,
+  [PathwayCategory.ORGANIC_SOIL_AMENDMENT]: 0.85,
+  [PathwayCategory.FOOD_GRADE_UPCYCLING]: 0.75,
+  [PathwayCategory.THERMAL_ENERGY_RECOVERY]: 0.50,
+  [PathwayCategory.UNMANAGED_DISPOSAL]: 0.00
 };
 
 export const SafeguardStatus = {
